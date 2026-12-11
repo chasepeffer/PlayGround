@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101513" />
+  <title>Neon Borough — Open City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Neon Borough open city game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Borough home"><span class="brand-mark">N</span><span>NEON<span class="brand-muted">BOROUGH</span></span></a>
+      <div class="top-center"><span class="live-dot"></span><span id="districtLabel">EAST HARBOR</span><span class="divider">/</span><span id="clock">21:38</span></div>
+      <button class="icon-btn" id="mapToggle" aria-label="Toggle map" title="Map [M]">⌖</button>
+    </header>
+    <section class="hud" id="hud" hidden>
+      <div class="mission-card glass">
+        <div class="eyebrow"><span class="mission-dot"></span><span id="missionType">ACTIVE CONTRACT</span></div>
+        <div class="mission-title" id="missionTitle">A package to deliver</div>
+        <div class="mission-description" id="missionText">Get to the marked drop point.</div>
+        <div class="objective-row"><span class="objective-icon">↗</span><span id="objective">Follow the marker</span><span class="distance" id="distance">-- m</span></div>
+        <div class="mission-progress"><i id="missionProgress"></i></div>
+      </div>
+      <div class="wanted-panel"><div class="wanted-label">WANTED</div><div class="stars" id="stars">☆☆☆</div></div>
+      <div class="stats-card glass"><div class="stat"><span class="stat-icon heart">♥</span><div><strong id="health">100</strong><small>HEALTH</small></div></div><div class="stat"><span class="stat-icon ammo">▧</span><div><strong id="ammo">24</strong><small>AMMO</small></div></div><div class="stat money"><span class="stat-icon">$</span><div><strong id="cash">$ 0</strong><small>WALLET</small></div></div></div>
+      <div class="weapon-chip glass"><span class="weapon-symbol" id="weaponIcon">⌁</span><span><b id="weaponName">SERVICE PISTOL</b><small> <span id="weaponCount">01</span> / 03</small></span><kbd>L1</kbd></div>
+      <div class="toast" id="toast"></div>
+    </section>
+    <aside class="minimap-frame glass" id="minimapFrame" hidden><div class="minimap-heading"><span>LOCAL MAP</span><span class="map-north">N ↑</span></div><canvas id="minimap" width="220" height="160"></canvas><div class="map-legend"><span><i class="legend-player"></i> YOU</span><span><i class="legend-target"></i> OBJECTIVE</span><span><i class="legend-shop"></i> ARMORY</span></div></aside>
+    <div class="prompt" id="prompt" hidden><kbd>E</kbd><span>ENTER VEHICLE</span></div>
+    <div class="control-hint" id="controlHint" hidden><span>WASD</span> MOVE <i>•</i> <span>SHIFT</span> SPRINT <i>•</i> <span>SPACE</span> SHOOT <i>•</i> <span>E</span> DRIVE</div>
+    <div class="touch-controls" id="touchControls" hidden><div class="touch-stick" id="touchStick"><span></span></div><div class="touch-actions"><button data-touch="shoot">FIRE</button><button data-touch="run">RUN</button><button data-touch="enter">DRIVE</button></div></div>
+    <section class="overlay" id="menuOverlay">
+      <div class="menu-backdrop"></div><div class="menu-content">
+        <div class="menu-kicker"><span class="live-dot"></span> OPEN-CITY ACTION · 01</div>
+        <h1>THE CITY<br><em>IS YOURS.</em></h1>
+        <p class="menu-copy">A living city. Three jobs. One way out.<br>Make your name in the Borough.</p>
+        <button class="primary-btn" id="playBtn"><span>START YOUR STORY</span><b>↗</b></button>
+        <button class="secondary-btn" id="continueBtn" hidden>CONTINUE CAMPAIGN <span>↗</span></button>
+        <div class="menu-bottom"><span>WEDNESDAY, OCTOBER 16</span><span>● &nbsp; CITY SIMULATION ONLINE</span></div>
+        <div class="menu-side-note">03<br><span>MISSIONS</span></div>
+      </div>
+      <div class="menu-visual"><div class="sun-halo"></div><div class="menu-car"><span></span></div><div class="menu-road"></div><div class="menu-city-label">EAST HARBOR <b>—</b> 21:38</div></div>
+    </section>
+    <section class="overlay panel-overlay" id="missionOverlay" hidden><div class="panel-box"><button class="close-btn" id="missionClose">×</button><div class="menu-kicker">YOUR NEXT MOVE</div><h2>Pick a <em>job.</em></h2><p class="panel-sub">Every job gets you closer to owning the city.</p><div class="mission-list" id="missionList"></div><div class="panel-foot">CONTROLS: WASD / ARROWS · E ENTER · SPACE FIRE · SHIFT RUN</div></div></section>
+    <section class="overlay panel-overlay" id="pauseOverlay" hidden><div class="panel-box pause-box"><div class="menu-kicker">TAKE A BREATHER</div><h2>Paused<span class="period">.</span></h2><p class="panel-sub">The city can wait.</p><button class="primary-btn" id="resumeBtn"><span>BACK TO THE STREETS</span><b>↗</b></button><button class="secondary-btn" id="backMenuBtn">MAIN MENU</button><div class="panel-foot">GAMEPAD READY · CONNECT A CONTROLLER ANYTIME</div></div></section>
+    <section class="overlay panel-overlay" id="shopOverlay" hidden><div class="panel-box shop-box"><button class="close-btn" id="shopClose">×</button><div class="menu-kicker">AMMO & ARMORY</div><h2>Stock up<span class="period">.</span></h2><p class="panel-sub">Ammunition is cheap. Staying alive is priceless.</p><div class="shop-item"><div class="shop-icon">▧</div><div><b>PISTOL AMMO</b><small>Refill 24 rounds</small></div><strong>$ 60</strong><button id="buyAmmo">BUY</button></div><div class="shop-item"><div class="shop-icon">⌁</div><div><b>HEAVY AMMO</b><small>Refill 12 rounds</small></div><strong>$ 120</strong><button id="buyHeavy">BUY</button></div><div class="panel-foot">ARMORY · OPEN 24 HOURS</div></div></section>
+    <div class="mission-complete" id="completeBanner" hidden><span>CONTRACT COMPLETE</span><b id="completeText">+$ 250</b></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
